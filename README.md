@@ -21,7 +21,7 @@ Python, Pandas, NumPy, Matplotlib, Seaborn, SciPy and Scikit learn
 
 ## Process
 
-I started with cleaning the data. The first surprise was that 723 rows were duplicates, so only 302 patients were actually left. I also found some invalid values in ca and thal, which I treated as missing and filled with the most common value. There were 20 outliers, but I kept them since they looked like real patient readings.
+I started with cleaning the data. The first surprise was that 723 rows were duplicates, so only 302 patients were actually left. I also found some invalid values in ca and thal, which I treated as missing and filled with the most common value. There were 20 outliers, but I kept them since they looked like real patient readings. ca and thal became float after filling the missing values, so I changed them back to int, and I scaled the clinical columns with StandardScaler in a separate copy.
 
 After that I answered the 25 questions using averages, crosstabs, correlations and charts, ran a t test to compare blood pressure between males and females, and finally built a logistic regression model.
 
@@ -31,6 +31,7 @@ After that I answered the 25 questions using averages, crosstabs, correlations a
 * Cholesterol, blood pressure and blood sugar only show a weak link
 * 75% of women have heart disease compared to 45% of men
 * Average blood pressure and cholesterol are both above the healthy level
+* There is no significant difference in blood pressure between males and females (p value 0.34)
 * The model got 85.2% accuracy and a ROC AUC of 0.906
 
 Some results confused me at first because they go against what is expected medically. After reading about the dataset, I found that the target might be reversed in this version, so those results should be taken with caution.
@@ -45,3 +46,9 @@ Some results confused me at first because they go against what is expected medic
 ## What I Learned
 
 This project showed me how important data cleaning is. If I had not removed the duplicates, all my numbers would have been wrong. I also learned to question results that do not make sense instead of just reporting them.
+
+## Files
+
+* `heart.csv` : dataset
+* Notebook : full analysis with code, charts and insights
+* `images` : charts saved from the notebook
